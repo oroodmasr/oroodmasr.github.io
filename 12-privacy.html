@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wafar | سياسة الخصوصية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand" dir="ltr"><span class="logo">W</span><span class="wordmark"><b>W</b>afar</span></div>
+    <button class="lang-toggle" id="langToggle" dir="ltr">EN</button>
+  </div>
+</header>
+<main class="page-body">
+  <a class="backlink" href="index.html" data-t="back">→ رجوع للرئيسية</a>
+  <h1 data-t="pagetitle">سياسة الخصوصية</h1>
+  <ul>
+    <li data-t="l1">المفضلة بتتحفظ على جهازك بس (في متصفحك)، ومش بتتبعت لأي سيرفر.</li>
+    <li data-t="l2">لو اشتركت في تنبيهات العروض، بريدك بيُستخدم بس لإرسال العروض الجديدة.</li>
+    <li data-t="l3">مش بنطلب أبدًا رقم كارت أو كود تحقق أو كلمة سر.</li>
+    <li data-t="l4">روابط المنتجات بتاخدك لمواقع الشركاء، وسياسة الخصوصية الخاصة بيهم هي اللي بتطبق هناك.</li>
+  </ul>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="small" data-t="copyright">© 2026 Wafar. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var T={
+    ar:{back:'→ رجوع للرئيسية',copyright:'© 2026 Wafar. جميع الحقوق محفوظة.',toggle:'EN',pagetitle:'سياسة الخصوصية',l1:'المفضلة بتتحفظ على جهازك بس (في متصفحك)، ومش بتتبعت لأي سيرفر.',l2:'لو اشتركت في تنبيهات العروض، بريدك بيُستخدم بس لإرسال العروض الجديدة.',l3:'مش بنطلب أبدًا رقم كارت أو كود تحقق أو كلمة سر.',l4:'روابط المنتجات بتاخدك لمواقع الشركاء، وسياسة الخصوصية الخاصة بيهم هي اللي بتطبق هناك.'},
+    en:{back:'← Back to home',copyright:'© 2026 Wafar. All rights reserved.',toggle:'عربي',pagetitle:'Privacy policy',l1:'Favorites are stored on your device only (in your browser) and are never sent to any server.',l2:'If you subscribe to deal alerts, your email is used only to send new deals.',l3:'We never ask for a card number, verification code or password.',l4:'Product links take you to partner websites, where their own privacy policy applies.'}
+  };
+  var lang='ar';
+  try{lang=localStorage.getItem('wafar-lang')||'ar';}catch(e){}
+  if(lang!=='ar'&&lang!=='en')lang='ar';
+  function setLang(l){
+    lang=l;try{localStorage.setItem('wafar-lang',l);}catch(e){}
+    var d=T[l];
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.title='Wafar | '+d.pagetitle;
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!==undefined)el.textContent=d[k];});
+    document.getElementById('langToggle').textContent=d.toggle;
+  }
+  document.getElementById('langToggle').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar');});
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
