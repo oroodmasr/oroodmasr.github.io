@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wafar | الأقسام</title>
+<meta name="description" content="صفحة عروض إعلانية لمنتجات تُباع داخل مصر. بعض الروابط قد تكون روابط تسويق بالعمولة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" dir="ltr" style="text-decoration:none"><span class="logo">W</span><span class="wordmark"><b>W</b>afar</span></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="دوّر على منتج أو قسم…" aria-label="بحث">
+    </div>
+    
+    <a class="hlink" href="#contact" data-t="contactus">شكاوى واقتراحات</a>
+    <button class="lang-toggle" id="langToggle" dir="ltr">EN</button>
+  </div>
+</header>
+<nav class="cats" aria-label="أقسام سريعة">
+  <div class="wrap cats-row" id="cats">
+    <a class="chip" data-cat="all" href="category.html?cat=all">الكل</a>
+    <a class="chip" data-cat="phones" href="category.html?cat=phones">موبايلات</a>
+    <a class="chip" data-cat="men" href="category.html?cat=men">ملابس رجالي</a>
+    <a class="chip" data-cat="women" href="category.html?cat=women">ملابس حريمي</a>
+    <a class="chip" data-cat="sneakers" href="category.html?cat=sneakers">سنيكرز</a>
+    <a class="chip" data-cat="kitchen-apps" href="category.html?cat=kitchen-apps">أجهزة مطبخ</a>
+    <a class="chip" data-cat="perfumes" href="category.html?cat=perfumes">عطور</a>
+    <a class="chip" data-cat="toys" href="category.html?cat=toys">ألعاب أطفال</a>
+    <a class="chip" data-cat="fav" href="category.html?cat=fav">♥ <span data-t="favs">مفضلتي</span></a>
+  </div>
+</nav>
+<main class="wrap">
+  <h1 class="cat-title" id="catTitle"></h1>
+  <div class="filters">
+    <label><span data-t="pricefrom">سعر من</span> <input id="pmin" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    <label><span data-t="priceto">لحد</span> <input id="pmax" type="number" min="0" inputmode="numeric" placeholder="99999"></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="layout">
+    <div class="grid" id="grid"></div>
+    <aside class="ad-side"><div class="ad-box"><iframe data-aa="2464072" src="https://acceptable.a-ads.com/2464072/?size=Adaptive" style="border:0;padding:0;width:100%;height:auto;overflow:hidden;display:block;margin:auto" title="ad"></iframe></div></aside>
+  </div>
+  <p class="empty" id="empty" hidden data-t="empty">مفيش نتائج مطابقة.</p>
+  <div class="pager" id="pager"></div>
+  <p class="note" data-t="note">كل منتج هنا موجود فعلًا على جوميا بخصم حقيقي. الأسعار بتتغير؛ السعر النهائي دايمًا في صفحة المنتج على جوميا.</p>
+</main>
+<section id="how" class="how">
+  <div class="wrap">
+    <h2 data-t="howh">إزاي تطلب؟</h2>
+    <ol class="steps">
+      <li><b>1</b><span data-t="how1">اختار المنتج من العروض.</span></li>
+      <li><b>2</b><span data-t="how2">اضغط زر الطلب وهيفتح لك صفحة المنتج عند الشريك.</span></li>
+      <li><b>3</b><span data-t="how3">السعر والشحن والدفع والاسترجاع حسب شروط الشريك المكتوبة في صفحته.</span></li>
+    </ol>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <p data-t="footsite">Wafar · صفحة إعلانية للسوق المصري</p>
+    <nav class="flinks">
+      <a href="about.html" data-t="labout">من نحن</a>
+      <a href="privacy.html" data-t="lprivacy">سياسة الخصوصية</a>
+      <a href="top.html" data-t="ltop">الأكثر طلبًا</a>
+      <a href="#contact" data-t="contactus2">شكاوى واقتراحات</a>
+    </nav>
+    <div class="subscribe">
+      <p data-t="subh">اشترك ليصلك جديد العروض</p>
+      <div class="sub-row"><input id="submail" type="email" inputmode="email" dir="ltr" placeholder="email@example.com"><button id="subbtn" class="btn" data-t="subbtn">اشترك</button></div>
+    </div>
+    <div class="contact" id="contact">
+      <p data-t="contactp">للشكاوى والاقتراحات:</p>
+      <p><button id="contactbtn" class="btn" data-t="contactbtn">تواصل معنا</button></p>
+    </div>
+    <p class="small" data-t="tmnote">أسماء المنتجات والصور والعلامات التجارية ملك لأصحابها.</p>
+    <p class="small" data-t="copyright">© 2026 Wafar. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+<script src="products.js"></script>
+<script>
+(function(){
+  var TREE=[
+    {g:['ملابس','Clothing'],items:[['men','ملابس رجالي','Men'],['women','ملابس حريمي','Women'],['boys','ملابس أولاد','Boys'],['girls','ملابس بنات','Girls'],['baby-clothes','ملابس بيبي','Baby Clothes'],['sportswear','ملابس رياضية','Sportswear'],['homewear','هوم وير وبيجامات','Loungewear & Pajamas'],['underwear','ملابس داخلية','Underwear'],['socks','جوارب','Socks']]},
+    {g:['أحذية','Shoes'],items:[['sneakers','سنيكرز ورياضي','Sneakers & Sports'],['men-shoes','أحذية رجالي',"Men's Shoes"],['women-shoes','أحذية حريمي',"Women's Shoes"],['classic-shoes','أحذية كلاسيك','Classic Shoes'],['kids-shoes','أحذية أطفال',"Kids' Shoes"],['slippers','شباشب وصنادل','Slippers & Sandals']]},
+    {g:['شنط وإكسسوارات','Bags & Accessories'],items:[['handbags','شنط يد','Handbags'],['backpacks','شنط ظهر','Backpacks'],['school-bags','شنط مدرسة','School Bags'],['wallets','محافظ','Wallets'],['watches','ساعات','Watches'],['sunglasses','نظارات شمس','Sunglasses'],['jewelry','مجوهرات وإكسسوارات','Jewelry & Accessories'],['belts','أحزمة','Belts']]},
+    {g:['موبايلات وإكسسوارات','Mobiles & Accessories'],items:[['phones','موبايلات','Mobile Phones'],['cases','جرابات وكفرات','Cases & Covers'],['chargers','شواحن وكابلات','Chargers & Cables'],['earphones','سماعات','Earphones'],['smartwatches','ساعات ذكية','Smartwatches'],['powerbanks','باور بانك','Power Banks'],['screen-protectors','اسكرينات وحماية','Screen Protectors'],['holders','حوامل وستاندات','Holders & Stands']]},
+    {g:['إلكترونيات','Electronics'],items:[['laptops','لابتوب وكمبيوتر','Laptops & Computers'],['tablets','تابلت','Tablets'],['tvs','تليفزيونات','TVs'],['cameras','كاميرات','Cameras'],['gaming','ألعاب فيديو وكونسول','Video Games & Consoles'],['audio','صوتيات','Audio'],['printers','طابعات ومستلزماتها','Printers & Supplies'],['networks','راوتر وشبكات','Routers & Networking'],['storage-mem','هاردات وفلاشات','Drives & Flash Memory']]},
+    {g:['أجهزة منزلية','Home Appliances'],items:[['kitchen-apps','أجهزة مطبخ','Kitchen Appliances'],['fridges-washers','ثلاجات وغسالات','Fridges & Washers'],['ovens','أفران وبوتاجازات','Ovens & Cookers'],['dishwashers','غسالات أطباق','Dishwashers'],['cleaning-apps','مكانس وأجهزة تنظيف','Vacuums & Cleaning'],['air-fans','تكييفات ومراوح','ACs & Fans'],['water-heaters','سخانات','Water Heaters'],['irons','مكاوي','Irons']]},
+    {g:['المنزل والمطبخ','Home & Kitchen'],items:[['furniture','أثاث','Furniture'],['bedding','مفروشات','Bedding'],['curtains','ستائر','Curtains'],['carpets','سجاد','Carpets'],['decor','ديكور','Decor'],['kitchenware','أدوات مطبخ','Kitchenware'],['storage','تخزين وتنظيم','Storage & Organization'],['lighting','إضاءة','Lighting'],['bathroom','حمام ومستلزماته','Bathroom']]},
+    {g:['الجمال والعناية','Beauty & Care'],items:[['skincare','عناية بالبشرة','Skincare'],['haircare','عناية بالشعر','Haircare'],['perfumes','عطور','Perfumes'],['makeup','مكياج','Makeup'],['grooming','أدوات حلاقة وعناية','Shaving & Grooming'],['oral-care','عناية بالأسنان','Oral Care'],['lenses','عدسات','Contact Lenses']]},
+    {g:['أطفال وألعاب','Kids & Toys'],items:[['toys','ألعاب أطفال',"Kids' Toys"],['edu-toys','ألعاب تعليمية','Educational Toys'],['baby-gear','مستلزمات بيبي','Baby Essentials'],['strollers','عربات أطفال','Strollers'],['kids-school','مستلزمات مدرسة','School Supplies']]},
+    {g:['رياضة ولياقة','Sports & Fitness'],items:[['fitness-gear','أدوات تمارين','Exercise Equipment'],['bikes','دراجات','Bikes'],['camping','تخييم ورحلات','Camping & Trips'],['fishing','أدوات صيد','Fishing Gear'],['swimming','مستلزمات سباحة','Swimming']]},
+    {g:['سوبرماركت','Supermarket'],items:[['snacks','سناكس ومشروبات','Snacks & Drinks'],['grocery','مواد غذائية','Grocery'],['honey-natural','عسل ومنتجات طبيعية','Honey & Natural Products'],['home-care','منظفات منزلية','Household Cleaners']]},
+    {g:['السيارة والموتوسيكل','Car & Motorcycle'],items:[['car-accessories','إكسسوارات سيارة','Car Accessories'],['car-care','عناية بالسيارة','Car Care'],['moto-accessories','إكسسوارات موتوسيكلات','Motorcycle Accessories'],['helmets','خوذ','Helmets']]},
+    {g:['كتب ومكتبية','Books & Office'],items:[['books','كتب','Books'],['novels','روايات','Novels'],['kids-books','كتب أطفال',"Kids' Books"],['religious-books','مصاحف وكتب دينية','Qurans & Religious Books'],['stationery','أدوات مكتبية','Stationery']]},
+    {g:['حيوانات أليفة','Pets'],items:[['pet-food','أكل حيوانات','Pet Food'],['pet-supplies','مستلزمات حيوانات','Pet Supplies'],['pet-toys','ألعاب حيوانات','Pet Toys']]},
+    {g:['أدوات وعدد','Tools & Hardware'],items:[['hand-tools','عدد يدوية','Hand Tools'],['power-tools','عدد كهربائية','Power Tools'],['paints','دهانات ومستلزمات','Paints & Supplies'],['gardening','حدائق وأدوات زراعة','Gardening']]},
+    {g:['هدايا ومناسبات','Gifts & Occasions'],items:[['gifts','هدايا','Gifts'],['party','مستلزمات حفلات','Party Supplies'],['seasonal','موسمية ومناسبات','Seasonal & Occasions']]}
+  ];
+  var T={
+    ar:{
+      title:'Wafar | صفحة عروض إعلانية',
+      search:'دوّر على منتج أو قسم…',
+      allcats:'كل الأقسام',
+      all:'الكل',
+      phimg:'صورة المنتج',pname:'اسم المنتج',pprice:'السعر قبل وبعد الخصم: يُكتب كما في صفحة الشريك',plink:'الرابط قريبًا',viewdeal:'شوف العرض',prev:'السابق',next:'التالي',alldeals:'كل العروض',results:'نتيجة',
+      adspace:'مساحة إعلانية محجوزة',
+      contactus:'شكاوى واقتراحات',contactus2:'شكاوى واقتراحات',contactbtn:'تواصل معنا',
+      dealsh:'عروض النهاردة',dealsnote:'عروض حقيقية من كتالوج جوميا، بالسعر قبل وبعد الخصم.',
+      pricefrom:'سعر من',priceto:'لحد',favs:'مفضلتي',
+      sharewa:'واتساب',sharefb:'فيسبوك',
+      labout:'من نحن',lprivacy:'سياسة الخصوصية',ltop:'الأكثر طلبًا',
+      subh:'اشترك ليصلك جديد العروض',subbtn:'اشترك',contactp:'للشكاوى والاقتراحات راسلنا على:',
+      tmnote:'أسماء المنتجات والصور والعلامات التجارية ملك لأصحابها.',
+      copyright:'© 2026 Wafar. جميع الحقوق محفوظة.',
+      empty:'مفيش نتائج مطابقة.',
+      note:'كل منتج هنا موجود فعلًا على جوميا بخصم حقيقي. الأسعار بتتغير؛ السعر النهائي دايمًا في صفحة المنتج على جوميا.',
+      howh:'إزاي تطلب؟',how1:'اختار المنتج من العروض.',how2:'اضغط زر الطلب وهيفتح لك صفحة المنتج عند الشريك.',how3:'السعر والشحن والدفع والاسترجاع حسب شروط الشريك المكتوبة في صفحته.',
+      footsite:'Wafar · صفحة إعلانية للسوق المصري',
+      footcontact:'للتواصل: يُضاف لاحقًا',
+      toggle:'EN'
+    },
+    en:{
+      title:'Wafar | Advertising Offers Page',
+      search:'Search a product or category…',
+      allcats:'All categories',
+      all:'All',
+      phimg:'Product image',pname:'Product name',pprice:"Price before and after discount: as shown on the partner's page",plink:'Link coming soon',viewdeal:'View deal',prev:'Previous',next:'Next',alldeals:'All deals',results:'results',
+      adspace:'Reserved ad space',
+      contactus:'Complaints & suggestions',contactus2:'Complaints & suggestions',contactbtn:'Contact us',
+      dealsh:"Today's deals",dealsnote:'Real deals from the Jumia catalog, with before/after prices.',
+      pricefrom:'Price from',priceto:'to',favs:'My favorites',
+      sharewa:'WhatsApp',sharefb:'Facebook',
+      labout:'About us',lprivacy:'Privacy policy',ltop:'Most requested',
+      subh:'Subscribe for new deals',subbtn:'Subscribe',contactp:'For complaints and suggestions, email us:',
+      tmnote:'Product names, images and trademarks belong to their owners.',
+      copyright:'© 2026 Wafar. All rights reserved.',
+      empty:'No matching results.',
+      note:"Every product here is live on Jumia with a real discount. Prices change; the final price is always on the Jumia product page.",
+      howh:'How to order?',how1:'Pick a product from the offers.',how2:"Tap the order button and it opens the product page on the partner's site.",how3:"Price, shipping, payment and returns follow the partner's terms on their page.",
+      footsite:'Wafar · Ad page for the Egyptian market',
+      footcontact:'Contact: to be added',
+      toggle:'عربي'
+    }
+  };
+  var CAT={};
+  TREE.forEach(function(grp){
+    grp.items.forEach(function(it){CAT[it[0]]={ar:it[1],en:it[2]};});
+  });
+  var langIdx={ar:0,en:1};
+  var lang='ar';
+  try{lang=localStorage.getItem('wafar-lang')||'ar';}catch(e){}
+  if(lang!=='ar'&&lang!=='en')lang='ar';
+  var favs={};
+  try{favs=JSON.parse(localStorage.getItem('wafar-favs')||'{}');}catch(e){}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  var PERPAGE=12;
+  function cardHTML(p){
+    var favOn=favs[p.l]?'\u2665':'\u2661';
+    var catName=(CAT[p.c]?CAT[p.c][lang]:p.c);
+    var wa='https://wa.me/?text='+encodeURIComponent(p.a+' '+p.l);
+    var fb='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(p.l);
+    return '<article class="card" data-price="'+p.p.replace(/,/g,'')+'" data-name="'+esc(p.a+' '+p.e)+'">'
+      +'<button class="fav" data-l="'+p.l+'" aria-label="favorite">'+favOn+'</button>'
+      +'<img class="ph" src="'+p.img+'" alt="'+esc(p.a)+'" loading="lazy">'
+      +'<span class="cat-tag">'+esc(catName)+'</span>'
+      +'<h3>'+esc(p.a)+'</h3>'
+      +'<p class="price"><del>EGP '+p.o+'</del> <b>EGP '+p.p+'</b> <span class="dsct">'+p.d+'</span></p>'
+      +'<a class="btn" href="'+p.l+'" target="_blank" rel="noopener sponsored">'+esc(T[lang].viewdeal)+'</a>'
+      +'<div class="share"><a class="share-wa" target="_blank" rel="noopener" href="'+wa+'">'+esc(T[lang].sharewa)+'</a><a class="share-fb" target="_blank" rel="noopener" href="'+fb+'">'+esc(T[lang].sharefb)+'</a></div>'
+      +'</article>';
+  }
+  var ADINLINE='<div class="ad-inline"><iframe data-aa="2464072" src="https://acceptable.a-ads.com/2464072/?size=Adaptive" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;display:block;margin:auto" title="ad"></iframe></div>';
+  function bindFavs(grid,rerender){
+    grid.querySelectorAll('.fav').forEach(function(b){
+      b.addEventListener('click',function(){
+        var l=b.dataset.l;
+        if(favs[l]){delete favs[l];b.textContent='\u2661';}else{favs[l]=1;b.textContent='\u2665';}
+        try{localStorage.setItem('wafar-favs',JSON.stringify(favs));}catch(e){}
+        if(rerender)rerender();
+      });
+    });
+  }
+  function renderGrid(grid,list,page,rerender){
+    var start=(page-1)*PERPAGE;
+    var items=list.slice(start,start+PERPAGE);
+    var html='';
+    items.forEach(function(p,i){
+      html+=cardHTML(p);
+      if(i===5)html+=ADINLINE;
+    });
+    grid.innerHTML=html;
+    bindFavs(grid,rerender||null);
+  }
+  function renderPager(pager,list,page,go){
+    var pages=Math.max(1,Math.ceil(list.length/PERPAGE));
+    if(pages<=1){pager.innerHTML='';return;}
+    var d=T[lang];
+    var html='<button data-pg="'+(page-1)+'" '+(page<=1?'disabled':'')+'>'+esc(d.prev)+'</button>';
+    for(var i=1;i<=pages;i++){html+='<button data-pg="'+i+'" class="'+(i===page?'active':'')+'">'+i+'</button>';}
+    html+='<button data-pg="'+(page+1)+'" '+(page>=pages?'disabled':'')+'>'+esc(d.next)+'</button>';
+    pager.innerHTML=html;
+    pager.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){var p=parseInt(b.dataset.pg,10);if(p>=1&&p<=pages)go(p);});
+    });
+  }
+  function applyLangStatic(){
+    var d=T[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    document.title=d.title;
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!==undefined)el.textContent=d[k];});
+    var lt=document.getElementById('langToggle');if(lt)lt.textContent=d.toggle;
+  }
+  function footScript(){
+    var e1='osmanahmadosman',e2='1985',e3='gmail',e4='com';
+    var addr=e1+e2+'@'+e3+'.'+e4;
+    var sb=document.getElementById('subbtn');
+    if(sb)sb.addEventListener('click',function(){
+      var em=document.getElementById('submail').value.trim();
+      location.href='mailto:'+addr+'?subject='+encodeURIComponent('اشتراك عروض Wafar / Wafar deals subscription')+'&body='+encodeURIComponent(em?('My email: '+em):'');
+    });
+    var cb=document.getElementById('contactbtn');
+    if(cb)cb.addEventListener('click',function(){location.href='mailto:'+addr+'?subject='+encodeURIComponent('شكوى أو اقتراح / Complaint or suggestion');});
+  }
+
+  var params=new URLSearchParams(location.search);
+  var cat=params.get('cat')||'all';
+  var q0=params.get('q')||'';
+  var grid=document.getElementById('grid');
+  var pager=document.getElementById('pager');
+  var empty=document.getElementById('empty');
+  var countEl=document.getElementById('count');
+  var q=document.getElementById('q');
+  var pmin=document.getElementById('pmin'),pmax=document.getElementById('pmax');
+  q.value=q0;
+  var page=1;
+  function filtered(){
+    var term=(q.value||'').trim().toLowerCase();
+    var mn=parseFloat(pmin.value||''),mx=parseFloat(pmax.value||'');
+    return PRODUCTS.filter(function(p){
+      if(cat==='fav'&&!favs[p.l])return false;
+      if(cat!=='all'&&cat!=='fav'&&p.c!==cat)return false;
+      if(term&&(p.a+' '+p.e).toLowerCase().indexOf(term)===-1&&!(CAT[p.c]&&(CAT[p.c].ar+CAT[p.c].en).toLowerCase().indexOf(term)>-1))return false;
+      var pr=parseFloat(p.p.replace(/,/g,''));
+      if(!isNaN(mn)&&pr<mn)return false;
+      if(!isNaN(mx)&&pr>mx)return false;
+      return true;
+    });
+  }
+  function go(p){
+    page=p;var list=filtered();
+    renderGrid(grid,list,page,cat==='fav'?function(){go(page);}:null);
+    renderPager(pager,list,page,go);
+    empty.hidden=list.length>0;
+    countEl.textContent=list.length+' '+T[lang].results;
+  }
+  function title(){
+    var t=document.getElementById('catTitle');
+    if(cat==='all')t.textContent=T[lang].alldeals;
+    else if(cat==='fav')t.textContent=T[lang].favs;
+    else t.textContent=(CAT[cat]?CAT[cat][lang]:cat);
+  }
+  function chipActive(){
+    document.querySelectorAll('#cats .chip').forEach(function(ch){
+      ch.classList.toggle('active',ch.dataset.cat===cat);
+      var c=ch.dataset.cat;var d=T[lang];
+      if(c==='fav'){ch.innerHTML='\u2665 '+esc(d.favs);return;}
+      ch.textContent=(c==='all')?d.all:(CAT[c]?CAT[c][lang]:ch.textContent);
+    });
+  }
+  function setLang(l){lang=l;try{localStorage.setItem('wafar-lang',l);}catch(e){}applyLangStatic();q.placeholder=T[l].search;title();chipActive();go(page);}
+  document.getElementById('langToggle').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar');});
+  q.addEventListener('input',function(){go(1);});
+  pmin.addEventListener('input',function(){go(1);});
+  pmax.addEventListener('input',function(){go(1);});
+  footScript();
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
