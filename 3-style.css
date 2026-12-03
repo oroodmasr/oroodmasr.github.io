@@ -144,3 +144,12 @@ a.sub{text-decoration:none;display:inline-block}
 .special h2{font-size:17px;margin-bottom:8px;color:#c0392b}
 .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .strip .card{flex:0 0 185px}
+
+.welcome{font-size:20px;font-weight:700;color:#1c2340;margin:6px 0 14px;line-height:1.5}
+.sav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sav-top h2{margin:0}
+.pig{display:flex;align-items:center;gap:8px;color:#1c2340;font-weight:700;font-size:14px}
+.pig-t{border-bottom:2px solid #f4b400;padding-bottom:1px}
+.pig .coin{animation:drop 2.4s ease-in infinite}
+@keyframes drop{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}80%{transform:translateY(22px);opacity:1}100%{transform:translateY(24px);opacity:0}}
+@media(max-width:480px){.pig svg{width:76px;height:57px}.pig{font-size:12px}.welcome{font-size:16px}}
