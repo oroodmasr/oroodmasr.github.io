@@ -41,12 +41,13 @@
   </div>
   <div class="layout">
     <div class="grid" id="grid"></div>
-    <aside class="ad-side"><div class="ad-box"><iframe data-aa="2464072" src="https://acceptable.a-ads.com/2464072/?size=Adaptive" style="border:0;padding:0;width:100%;height:auto;overflow:hidden;display:block;margin:auto" title="ad"></iframe></div></aside>
   </div>
   <p class="empty" id="empty" hidden data-t="empty">مفيش نتائج مطابقة.</p>
   <div class="pager" id="pager"></div>
   <p class="note" data-t="note">كل منتج هنا موجود فعلًا على جوميا بخصم حقيقي. الأسعار بتتغير؛ السعر النهائي دايمًا في صفحة المنتج على جوميا.</p>
 </main>
+<div class="ad-bottom"><div class="wrap"><iframe data-aa="2464072" src="https://acceptable.a-ads.com/2464072/?size=Adaptive" style="border:0;padding:0;width:100%;height:auto;overflow:hidden;display:block;margin:auto" title="ad"></iframe></div></div>
+
 <section id="how" class="how">
   <div class="wrap">
     <h2 data-t="howh">إزاي تطلب؟</h2>
@@ -105,7 +106,7 @@
       search:'دوّر على منتج أو قسم…',
       allcats:'كل الأقسام',
       all:'الكل',
-      phimg:'صورة المنتج',pname:'اسم المنتج',pprice:'السعر قبل وبعد الخصم: يُكتب كما في صفحة الشريك',plink:'الرابط قريبًا',viewdeal:'شوف العرض',prev:'السابق',next:'التالي',alldeals:'كل العروض',results:'نتيجة',
+      phimg:'صورة المنتج',pname:'اسم المنتج',pprice:'السعر قبل وبعد الخصم: يُكتب كما في صفحة الشريك',plink:'الرابط قريبًا',viewdeal:'شوف العرض',sharedeal:'شارك العرض',prev:'السابق',next:'التالي',alldeals:'كل العروض',results:'نتيجة',
       adspace:'مساحة إعلانية محجوزة',
       contactus:'شكاوى واقتراحات',contactus2:'شكاوى واقتراحات',contactbtn:'تواصل معنا',
       dealsh:'عروض النهاردة',dealsnote:'عروض حقيقية من كتالوج جوميا، بالسعر قبل وبعد الخصم.',
@@ -127,7 +128,7 @@
       search:'Search a product or category…',
       allcats:'All categories',
       all:'All',
-      phimg:'Product image',pname:'Product name',pprice:"Price before and after discount: as shown on the partner's page",plink:'Link coming soon',viewdeal:'View deal',prev:'Previous',next:'Next',alldeals:'All deals',results:'results',
+      phimg:'Product image',pname:'Product name',pprice:"Price before and after discount: as shown on the partner's page",plink:'Link coming soon',viewdeal:'View deal',sharedeal:'Share deal',prev:'Previous',next:'Next',alldeals:'All deals',results:'results',
       adspace:'Reserved ad space',
       contactus:'Complaints & suggestions',contactus2:'Complaints & suggestions',contactbtn:'Contact us',
       dealsh:"Today's deals",dealsnote:'Real deals from the Jumia catalog, with before/after prices.',
@@ -169,7 +170,7 @@
       +'<h3>'+esc(p.a)+'</h3>'
       +'<p class="price"><del>EGP '+p.o+'</del> <b>EGP '+p.p+'</b> <span class="dsct">'+p.d+'</span></p>'
       +'<a class="btn" href="'+p.l+'" target="_blank" rel="noopener sponsored">'+esc(T[lang].viewdeal)+'</a>'
-      +'<div class="share"><a class="share-wa" target="_blank" rel="noopener" href="'+wa+'">'+esc(T[lang].sharewa)+'</a><a class="share-fb" target="_blank" rel="noopener" href="'+fb+'">'+esc(T[lang].sharefb)+'</a></div>'
+      +'<div class="share"><span class="share-l">'+esc(T[lang].sharedeal)+'</span><a class="share-wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="'+wa+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a><a class="share-fb" target="_blank" rel="noopener" aria-label="Facebook" href="'+fb+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>'
       +'</article>';
   }
   var ADINLINE='<div class="ad-inline"><iframe data-aa="2464072" src="https://acceptable.a-ads.com/2464072/?size=Adaptive" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;display:block;margin:auto" title="ad"></iframe></div>';
@@ -189,7 +190,6 @@
     var html='';
     items.forEach(function(p,i){
       html+=cardHTML(p);
-      if(i===5)html+=ADINLINE;
     });
     grid.innerHTML=html;
     bindFavs(grid,rerender||null);
