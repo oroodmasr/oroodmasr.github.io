@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wafar | من نحن</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand" dir="ltr"><span class="logo">W</span><span class="wordmark"><b>W</b>afar</span></div>
+    <button class="lang-toggle" id="langToggle" dir="ltr">EN</button>
+  </div>
+</header>
+<main class="page-body">
+  <a class="backlink" href="index.html" data-t="back">→ رجوع للرئيسية</a>
+  <h1 data-t="pagetitle">من نحن</h1>
+  <p data-t="p1">Wafar صفحة عروض إعلانية للسوق المصري. بنجمّع لك عروض وخصومات حقيقية من شركاء موثوقين، بالسعر قبل وبعد الخصم، وبتوصلك لصفحة المنتج عند الشريك مباشرة.</p>
+  <p data-t="p2">إحنا مش متجر: مش بنبيع ولا بنشحن ولا بنستلم فلوس. كل عملية شراء بتتم عند الشريك وحسب شروطه. الروابط في الموقع روابط شركاء خارجيين.</p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="small" data-t="copyright">© 2026 Wafar. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var T={
+    ar:{back:'→ رجوع للرئيسية',copyright:'© 2026 Wafar. جميع الحقوق محفوظة.',toggle:'EN',pagetitle:'من نحن',p1:'Wafar صفحة عروض إعلانية للسوق المصري. بنجمّع لك عروض وخصومات حقيقية من شركاء موثوقين، بالسعر قبل وبعد الخصم، وبتوصلك لصفحة المنتج عند الشريك مباشرة.',p2:'إحنا مش متجر: مش بنبيع ولا بنشحن ولا بنستلم فلوس. كل عملية شراء بتتم عند الشريك وحسب شروطه. الروابط في الموقع روابط شركاء خارجيين.'},
+    en:{back:'← Back to home',copyright:'© 2026 Wafar. All rights reserved.',toggle:'عربي',pagetitle:'About us',p1:'Wafar is an advertising offers page for the Egyptian market. We collect real offers and discounts from trusted partners, with before/after prices, and take you straight to the product page at the partner.',p2:'We are not a store: we do not sell, ship or handle money. Every purchase happens at the partner under their terms. Links on this site are external partner links.'}
+  };
+  var lang='ar';
+  try{lang=localStorage.getItem('wafar-lang')||'ar';}catch(e){}
+  if(lang!=='ar'&&lang!=='en')lang='ar';
+  function setLang(l){
+    lang=l;try{localStorage.setItem('wafar-lang',l);}catch(e){}
+    var d=T[l];
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.title='Wafar | '+d.pagetitle;
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!==undefined)el.textContent=d[k];});
+    document.getElementById('langToggle').textContent=d.toggle;
+  }
+  document.getElementById('langToggle').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar');});
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
